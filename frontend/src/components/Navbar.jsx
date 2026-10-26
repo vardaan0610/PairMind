@@ -39,12 +39,7 @@ export default function Navbar() {
               <Code2 className="w-6 h-6" />
             </div>
             <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">PairMind</span>
-                <span className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 rounded-full border border-indigo-200 dark:border-indigo-800">
-                  B.E. Final Year Project
-                </span>
-              </div>
+              <span className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">PairMind</span>
             </div>
           </Link>
 

@@ -58,7 +58,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Link to="/" className="inline-flex items-center space-x-2.5">
-          <div className="w-10 h-10 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-sm">
+          <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm">
             <Code2 className="w-6 h-6" />
           </div>
           <span className="text-2xl font-bold text-gray-900 tracking-tight">PairMind</span>
@@ -66,8 +66,8 @@ export default function LoginPage() {
         <h2 className="mt-4 text-2xl font-bold text-gray-900">Sign in to your account</h2>
         <p className="mt-1 text-sm text-gray-600">
           Or{' '}
-          <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-500">
-            register a new student account
+          <Link to="/register" className="font-medium text-blue-600 hover:text-blue-500">
+            create a new account
           </Link>
         </p>
       </div>
@@ -91,8 +91,8 @@ export default function LoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="developer@college.edu"
-                className="mt-1 block w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                placeholder="developer@pairmind.com"
+                className="mt-1 block w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
               />
             </div>
 
@@ -106,14 +106,14 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="mt-1 block w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                className="mt-1 block w-full px-3.5 py-2.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 transition flex items-center justify-center space-x-2"
+              className="w-full mt-2 py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 transition flex items-center justify-center space-x-2"
             >
               {loading ? (
                 <span>Authenticating...</span>
@@ -129,19 +129,19 @@ export default function LoginPage() {
           {/* Quick Demo Login Option */}
           <div className="mt-6 pt-6 border-t border-gray-100">
             <span className="block text-xs font-semibold text-gray-500 uppercase tracking-wider text-center mb-3">
-              Project Demonstration Quick Login
+              Quick Demo Sign-in
             </span>
             <div className="space-y-2">
               <button
                 type="button"
                 onClick={() => loginAsDemo('Vardaan Arora', 'vardaan@pairmind.local', 'DemoPass123!')}
-                className="w-full text-left px-3 py-2 rounded-lg border border-gray-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition flex items-center justify-between group"
+                className="w-full text-left px-3 py-2 rounded-lg border border-gray-200 hover:border-blue-300 hover:bg-blue-50/50 transition flex items-center justify-between group"
               >
                 <div>
-                  <div className="text-xs font-semibold text-gray-900 group-hover:text-indigo-700">Vardaan Arora</div>
-                  <div className="text-[11px] text-gray-500">Project Lead / Owner role demo</div>
+                  <div className="text-xs font-semibold text-gray-900 group-hover:text-blue-700">Vardaan Arora</div>
+                  <div className="text-[11px] text-gray-500">Project Lead (Owner role)</div>
                 </div>
-                <span className="text-xs font-medium text-indigo-600">Login &rarr;</span>
+                <span className="text-xs font-medium text-blue-600">Login &rarr;</span>
               </button>
 
               <button
@@ -151,7 +151,7 @@ export default function LoginPage() {
               >
                 <div>
                   <div className="text-xs font-semibold text-gray-900 group-hover:text-emerald-700">Soumya Sinha</div>
-                  <div className="text-[11px] text-gray-500">Frontend & Monaco / Editor role demo</div>
+                  <div className="text-[11px] text-gray-500">Frontend & Monaco (Editor role)</div>
                 </div>
                 <span className="text-xs font-medium text-emerald-600">Login &rarr;</span>
               </button>
@@ -159,13 +159,13 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => loginAsDemo('Shreya Kumari', 'shreya@pairmind.local', 'DemoPass123!')}
-                className="w-full text-left px-3 py-2 rounded-lg border border-gray-200 hover:border-purple-300 hover:bg-purple-50/50 transition flex items-center justify-between group"
+                className="w-full text-left px-3 py-2 rounded-lg border border-gray-200 hover:border-amber-300 hover:bg-amber-50/50 transition flex items-center justify-between group"
               >
                 <div>
-                  <div className="text-xs font-semibold text-gray-900 group-hover:text-purple-700">Shreya Kumari</div>
-                  <div className="text-[11px] text-gray-500">Backend & Security / Editor role demo</div>
+                  <div className="text-xs font-semibold text-gray-900 group-hover:text-amber-700">Shreya Kumari</div>
+                  <div className="text-[11px] text-gray-500">Backend & Security (Editor role)</div>
                 </div>
-                <span className="text-xs font-medium text-purple-600">Login &rarr;</span>
+                <span className="text-xs font-medium text-amber-600">Login &rarr;</span>
               </button>
 
               <button
@@ -175,7 +175,7 @@ export default function LoginPage() {
               >
                 <div>
                   <div className="text-xs font-semibold text-gray-900 group-hover:text-blue-700">Syed Saif</div>
-                  <div className="text-[11px] text-gray-500">WebRTC & Code Runner / Viewer role demo</div>
+                  <div className="text-[11px] text-gray-500">WebRTC & Code Runner (Viewer role)</div>
                 </div>
                 <span className="text-xs font-medium text-blue-600">Login &rarr;</span>
               </button>

@@ -280,7 +280,7 @@ export default function GitHubPushModal({
                       required
                       value={newRepoName}
                       onChange={(e) => setNewRepoName(e.target.value)}
-                      placeholder="e.g. college-collaborative-system"
+                      placeholder="e.g. collaborative-editor-system"
                       className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg text-xs font-mono text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
@@ -293,7 +293,7 @@ export default function GitHubPushModal({
                       type="text"
                       value={newRepoDesc}
                       onChange={(e) => setNewRepoDesc(e.target.value)}
-                      placeholder="Final year project repository"
+                      placeholder="Repository for collaborative project"
                       className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>

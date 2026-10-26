@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Code2, Users, Shield, Terminal, Sparkles, Video,
-  ArrowRight, CheckCircle2, Laptop, GraduationCap
+  ArrowRight, CheckCircle2, Laptop
 } from 'lucide-react';
 import GitHubIcon from '../components/GitHubIcon';
 import Navbar from '../components/Navbar';
@@ -17,7 +17,7 @@ export default function LandingPage() {
 
   const features = [
     {
-      icon: <Users className="w-6 h-6 text-indigo-600" />,
+      icon: <Users className="w-6 h-6 text-blue-600" />,
       title: 'Real-Time Collaborative Editing',
       desc: 'Collaborate simultaneously in Monaco Editor with live content synchronization and zero lag.'
     },
@@ -37,7 +37,7 @@ export default function LandingPage() {
       desc: 'Execute Python, JavaScript, C++, and Java programs with output capture and timeout protections.'
     },
     {
-      icon: <Sparkles className="w-6 h-6 text-purple-600" />,
+      icon: <Sparkles className="w-6 h-6 text-blue-600" />,
       title: 'Integrated AI Assistant',
       desc: 'Instant code explanations, bug identification, and optimization recommendations on demand.'
     },
@@ -59,9 +59,9 @@ export default function LandingPage() {
 
       {/* Hero Section */}
       <section className="pt-16 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
-        <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold mb-6">
-          <GraduationCap className="w-4 h-4" />
-          <span>B.E. Computer Science & Engineering Final Year Capstone Project</span>
+        <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-semibold mb-6">
+          <Code2 className="w-4 h-4" />
+          <span>Real-Time Collaborative Developer Environment</span>
         </div>
 
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight max-w-4xl mx-auto leading-tight">
@@ -75,7 +75,7 @@ export default function LandingPage() {
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             to="/register"
-            className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-indigo-600 text-white font-medium hover:bg-indigo-700 shadow-sm transition flex items-center justify-center space-x-2"
+            className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-sm transition flex items-center justify-center space-x-2"
           >
             <span>Start Collaborating</span>
             <ArrowRight className="w-4 h-4" />
@@ -101,17 +101,17 @@ export default function LandingPage() {
               </div>
               <div className="flex items-center space-x-3 text-xs text-gray-400 font-mono">
                 <span className="flex items-center"><span className="w-2 h-2 rounded-full bg-green-400 mr-1.5 animate-pulse"></span>3 Active</span>
-                <span className="px-2 py-0.5 rounded bg-indigo-900/60 text-indigo-300 border border-indigo-700">Room: PM-DEMO</span>
+                <span className="px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 border border-blue-700">Room: PM-DEMO</span>
               </div>
             </div>
             <div className="p-5 font-mono text-sm leading-relaxed text-gray-300 space-y-2">
               <div className="flex"><span className="w-8 text-gray-600 select-none">1</span><span className="text-purple-400">def</span> <span className="text-yellow-300">collaborative_demo</span>(team):</div>
               <div className="flex"><span className="w-8 text-gray-600 select-none">2</span><span className="text-gray-500 pl-4"># Real-time synchronization active across all participants</span></div>
               <div className="flex items-center"><span className="w-8 text-gray-600 select-none">3</span><span className="pl-4 text-cyan-300">print</span>(f<span className="text-green-300">"PairMind running with &#123;len(team)&#125; engineers"</span>)</div>
-              <div className="flex items-center bg-indigo-950/40 -mx-5 px-5 py-0.5 border-l-2 border-indigo-500">
-                <span className="w-8 text-indigo-400 select-none font-bold">4</span>
+              <div className="flex items-center bg-blue-950/40 -mx-5 px-5 py-0.5 border-l-2 border-blue-500">
+                <span className="w-8 text-blue-400 select-none font-bold">4</span>
                 <span className="pl-4 text-gray-200">Vardaan: Editing line 4</span>
-                <span className="ml-3 px-2 py-0.5 text-[10px] bg-indigo-600 text-white rounded font-sans font-semibold">Vardaan — main.py</span>
+                <span className="ml-3 px-2 py-0.5 text-[10px] bg-blue-600 text-white rounded font-sans font-semibold">Vardaan — main.py</span>
               </div>
               <div className="flex items-center bg-emerald-950/30 -mx-5 px-5 py-0.5 border-l-2 border-emerald-500">
                 <span className="w-8 text-emerald-400 select-none font-bold">5</span>
@@ -148,23 +148,23 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Team Credits Section */}
+      {/* Contributors Section */}
       <section className="py-16 bg-gray-50 border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Project Team</span>
-            <h2 className="text-2xl font-bold text-gray-900 mt-1">Developed by Group of 4 Students</h2>
-            <p className="text-sm text-gray-600 mt-2">Department of Computer Science & Engineering</p>
+            <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider">Engineering</span>
+            <h2 className="text-2xl font-bold text-gray-900 mt-1">Core Contributors</h2>
+            <p className="text-sm text-gray-600 mt-2">Platform architecture, real-time synchronization, and workspace tooling</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {teamMembers.map((member, i) => (
               <div key={i} className="bg-white p-5 rounded-xl border border-gray-200 text-center shadow-2xs">
-                <div className="w-12 h-12 mx-auto rounded-full bg-indigo-100 text-indigo-700 font-bold text-base flex items-center justify-center mb-3 border border-indigo-200">
+                <div className="w-12 h-12 mx-auto rounded-full bg-blue-50 text-blue-700 font-bold text-base flex items-center justify-center mb-3 border border-blue-200">
                   {member.name.charAt(0)}
                 </div>
                 <h4 className="font-semibold text-gray-900 text-base">{member.name}</h4>
-                <p className="text-xs font-medium text-indigo-600 mt-1">{member.role}</p>
+                <p className="text-xs font-medium text-blue-600 mt-1">{member.role}</p>
                 <p className="text-xs text-gray-500 mt-2 border-t border-gray-100 pt-2">{member.focus}</p>
               </div>
             ))}
@@ -175,7 +175,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="mt-auto border-t border-gray-200 bg-white py-6">
         <div className="max-w-7xl mx-auto px-4 text-center text-xs text-gray-500">
-          PairMind — Final Year B.E. Computer Science Engineering Capstone Project. Built with React, Vite, Monaco Editor, Flask, Socket.IO & SQLite.
+          PairMind — Real-Time Collaborative Coding Platform. Built with React, Vite, Monaco Editor, Flask, Socket.IO & SQLite.
         </div>
       </footer>
     </div>

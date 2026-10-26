@@ -10,7 +10,7 @@ const DEFAULT_SETTINGS = {
   },
   account: {
     avatar: 'avatar-1',
-    bio: 'Software Engineering Student'
+    bio: 'Software Engineer'
   },
   editor: {
     font_size: 13,
