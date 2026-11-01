@@ -54,6 +54,17 @@ export default function EditorArea({
     }
   };
 
+  const onCursorChangeRef = useRef(onCursorChange);
+  const onSelectionChangeRef = useRef(onSelectionChange);
+
+  useEffect(() => {
+    onCursorChangeRef.current = onCursorChange;
+  }, [onCursorChange]);
+
+  useEffect(() => {
+    onSelectionChangeRef.current = onSelectionChange;
+  }, [onSelectionChange]);
+
   const handleEditorDidMount = (editor, monaco) => {
     editorRef.current = editor;
     monacoRef.current = monaco;
@@ -64,8 +75,8 @@ export default function EditorArea({
 
     // Listen to local cursor position changes
     editor.onDidChangeCursorPosition((e) => {
-      if (onCursorChange) {
-        onCursorChange({
+      if (onCursorChangeRef.current) {
+        onCursorChangeRef.current({
           lineNumber: e.position.lineNumber,
           column: e.position.column
         });
@@ -77,18 +88,18 @@ export default function EditorArea({
       const selection = e.selection;
       const model = editor.getModel();
 
-      if (onCursorChange) {
-        onCursorChange({
+      if (onCursorChangeRef.current) {
+        onCursorChangeRef.current({
           lineNumber: e.selection.positionLineNumber,
           column: e.selection.positionColumn,
           selection: e.selection
         });
       }
 
-      if (onSelectionChange && model) {
+      if (onSelectionChangeRef.current && model) {
         if (selection && !selection.isEmpty()) {
           const text = model.getValueInRange(selection);
-          onSelectionChange({
+          onSelectionChangeRef.current({
             hasSelection: Boolean(text && text.trim()),
             selectedText: text,
             range: {
@@ -102,7 +113,7 @@ export default function EditorArea({
             lineCount: Math.abs(selection.endLineNumber - selection.startLineNumber) + 1
           });
         } else {
-          onSelectionChange({
+          onSelectionChangeRef.current({
             hasSelection: false,
             selectedText: '',
             range: null,
@@ -130,19 +141,33 @@ export default function EditorArea({
       const line = Math.max(1, cursorData.line || 1);
       const col = Math.max(1, cursorData.col || 1);
       const colorIdx = cursorData.colorIndex ?? (parseInt(userId, 10) % 8);
+      const participantName = cursorData.name || cursorData.user_name || 'Collaborator';
 
-      // Add remote cursor decoration
+      // 1. Subtle highlight on the entire line the remote user is on
       newDecorations.push({
-        range: new monaco.Range(line, col, line, col + 1),
+        range: new monaco.Range(line, 1, line, 1),
+        options: {
+          isWholeLine: true,
+          className: `remote-line-highlight line-p-${colorIdx}`
+        }
+      });
+
+      // 2. Remote cursor marker and name tag at exact position
+      newDecorations.push({
+        range: new monaco.Range(line, col, line, col),
         options: {
           className: `remote-cursor cursor-p-${colorIdx}`,
+          before: {
+            content: `\u25ae ${participantName}`,
+            inlineClassName: `remote-cursor-tag tag-p-${colorIdx}`
+          },
           hoverMessage: {
-            value: `**${cursorData.name}** is on line ${line}`
+            value: `**${participantName}** is on line ${line}`
           }
         }
       });
 
-      // Add remote selection highlight if present
+      // 3. Remote selection highlight if present
       if (cursorData.selection) {
         const sel = cursorData.selection;
         newDecorations.push({

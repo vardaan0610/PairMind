@@ -45,10 +45,12 @@ def register_socket_events(socketio):
         user_id = info.get('user_id')
         
         if room_code and room_code in active_rooms:
-            active_rooms[room_code].pop(user_id, None)
-            participants_list = list(active_rooms[room_code].values())
-            emit('presence_sync', {'participants': participants_list}, room=room_code)
-            emit('user_left', {'user_id': user_id, 'name': info.get('name')}, room=room_code)
+            current_p = active_rooms[room_code].get(user_id)
+            if current_p and current_p.get('socket_id') == sid:
+                active_rooms[room_code].pop(user_id, None)
+                participants_list = list(active_rooms[room_code].values())
+                emit('presence_sync', {'participants': participants_list}, room=room_code)
+                emit('user_left', {'user_id': user_id, 'name': info.get('name')}, room=room_code)
             emit('webrtc_user_left', {'user_id': user_id, 'socket_id': sid}, room=room_code)
 
     @socketio.on('join_collaboration_room')
@@ -84,16 +86,17 @@ def register_socket_events(socketio):
         if room_code not in active_rooms:
             active_rooms[room_code] = {}
         
+        prev = active_rooms[room_code].get(user_id, {})
         active_rooms[room_code][user_id] = {
             'socket_id': sid,
             'user_id': user_id,
             'name': user_info['name'],
             'role': member.role if member else 'OWNER',
-            'file': data.get('file', 'main.py'),
-            'line': 1,
-            'col': 1,
-            'selection': None,
-            'activity': 'Viewing',
+            'file': data.get('file') or prev.get('file', 'main.py'),
+            'line': prev.get('line', 1),
+            'col': prev.get('col', 1),
+            'selection': prev.get('selection'),
+            'activity': prev.get('activity', 'Viewing'),
             'last_seen': time.time()
         }
         
@@ -122,9 +125,11 @@ def register_socket_events(socketio):
             leave_room(room_code)
             user_info['room_code'] = None
             if room_code in active_rooms:
-                active_rooms[room_code].pop(user_id, None)
-                emit('presence_sync', {'participants': list(active_rooms[room_code].values())}, room=room_code)
-                emit('user_left', {'user_id': user_id, 'name': user_info['name']}, room=room_code)
+                current_p = active_rooms[room_code].get(user_id)
+                if current_p and current_p.get('socket_id') == sid:
+                    active_rooms[room_code].pop(user_id, None)
+                    emit('presence_sync', {'participants': list(active_rooms[room_code].values())}, room=room_code)
+                    emit('user_left', {'user_id': user_id, 'name': user_info['name']}, room=room_code)
 
     # -----------------------------------------------------------------
     # REAL-TIME CODE SYNCHRONIZATION WITH BACKEND PERMISSION CHECK
@@ -218,6 +223,7 @@ def register_socket_events(socketio):
         emit('remote_cursor_update', {
             'user_id': user_id,
             'user_name': user_info['name'],
+            'name': user_info['name'],
             'file_path': file_path,
             'line': line,
             'col': col,

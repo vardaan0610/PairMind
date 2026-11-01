@@ -22,7 +22,11 @@ import GitHubPushModal from '../components/workspace/GitHubPushModal';
 export default function WorkspacePage() {
   const { roomCode } = useParams();
   const navigate = useNavigate();
-  const currentUser = getStoredUser();
+  const [currentUser] = useState(() => getStoredUser());
+  const currentUserRef = useRef(currentUser);
+  useEffect(() => {
+    currentUserRef.current = currentUser;
+  }, [currentUser]);
 
   // Project & Room State
   const [project, setProject] = useState(null);
@@ -32,10 +36,27 @@ export default function WorkspacePage() {
   const [openTabs, setOpenTabs] = useState(['main.py']);
   const [fileContents, setFileContents] = useState({});
 
+  const activeFileRef = useRef(activeFile);
+  useEffect(() => {
+    activeFileRef.current = activeFile;
+  }, [activeFile]);
+
   // Role & Permissions
   const [myRole, setMyRole] = useState('EDITOR');
   const [permissions, setPermissions] = useState({});
   const [permissionNotice, setPermissionNotice] = useState('');
+
+  // Derived canWrite flag
+  const canWrite = myRole !== 'VIEWER' && (permissions.write_files ?? true);
+  const canRunCode = permissions.run_code ?? (myRole !== 'VIEWER');
+  const canUseAI = permissions.use_ai ?? true;
+  const canSendMessage = permissions.send_messages ?? true;
+  const canJoinCall = permissions.join_calls ?? true;
+
+  const canWriteRef = useRef(canWrite);
+  useEffect(() => {
+    canWriteRef.current = canWrite;
+  }, [canWrite]);
 
   // Real-Time Presence & Cursors
   const [activeParticipants, setActiveParticipants] = useState([]);
@@ -66,6 +87,7 @@ export default function WorkspacePage() {
 
   const saveTimeoutRef = useRef(null);
   const socketRef = useRef(null);
+  const lastCursorEmitRef = useRef({ line: null, col: null, time: 0 });
 
   // Load project, room and file contents from backend
   const loadWorkspaceData = async () => {
@@ -127,63 +149,127 @@ export default function WorkspacePage() {
     // Join room
     socket.emit('join_collaboration_room', {
       room_code: roomCode,
-      file: activeFile
+      file: activeFileRef.current || 'main.py'
     });
 
     // Real-Time Presence Sync
-    socket.on('presence_sync', ({ participants }) => {
+    const handlePresenceSync = ({ participants }) => {
       setActiveParticipants(participants || []);
-    });
+      if (participants && Array.isArray(participants)) {
+        setRemoteCursors((prev) => {
+          const next = { ...prev };
+          const myId = currentUserRef.current?.id;
+          participants.forEach((p) => {
+            if (p.user_id && p.user_id !== myId) {
+              next[p.user_id] = {
+                user_id: p.user_id,
+                name: p.name,
+                user_name: p.name,
+                file_path: p.file || 'main.py',
+                line: p.line || 1,
+                col: p.col || 1,
+                selection: p.selection,
+                activity: p.activity || 'Viewing',
+                colorIndex: (p.user_id % 8)
+              };
+            }
+          });
+          return next;
+        });
+      }
+    };
 
     // Remote Code Changes
-    socket.on('code_update', ({ file_path, content, user_id, user_name }) => {
+    const handleCodeUpdate = ({ file_path, content, user_id }) => {
       setFileContents((prev) => ({
         ...prev,
         [file_path]: content
       }));
-    });
+      if (user_id) {
+        setActiveParticipants((prev) =>
+          prev.map((p) =>
+            p.user_id === user_id
+              ? { ...p, file: file_path, activity: 'Editing' }
+              : p
+          )
+        );
+      }
+    };
 
     // Remote Cursor Updates
-    socket.on('remote_cursor_update', (cursorData) => {
+    const handleRemoteCursor = (cursorData) => {
+      const peerId = cursorData.user_id;
+      const myId = currentUserRef.current?.id;
+      if (!peerId || peerId === myId) return;
+      const peerName = cursorData.name || cursorData.user_name || 'Collaborator';
+
       setRemoteCursors((prev) => ({
         ...prev,
-        [cursorData.user_id]: {
+        [peerId]: {
           ...cursorData,
-          colorIndex: (cursorData.user_id % 8)
+          name: peerName,
+          colorIndex: (peerId % 8)
         }
       }));
-    });
+
+      // Synchronize live participants table with remote user's latest line, file, and activity
+      setActiveParticipants((prev) =>
+        prev.map((p) =>
+          p.user_id === peerId
+            ? {
+                ...p,
+                file: cursorData.file_path || p.file,
+                line: cursorData.line ?? p.line,
+                col: cursorData.col ?? p.col,
+                activity: cursorData.activity || p.activity
+              }
+            : p
+        )
+      );
+    };
+
+    // Participant Left Room
+    const handleUserLeft = ({ user_id }) => {
+      setRemoteCursors((prev) => {
+        const copy = { ...prev };
+        delete copy[user_id];
+        return copy;
+      });
+      setActiveParticipants((prev) => prev.filter((p) => p.user_id !== user_id));
+    };
 
     // Real-Time Permission Updates from Owner
-    socket.on('permissions_updated', ({ target_user_id, role, permissions: updatedPerms }) => {
-      if (currentUser && target_user_id === currentUser.id) {
+    const handlePermissionsUpdated = ({ target_user_id, role, permissions: updatedPerms }) => {
+      const myId = currentUserRef.current?.id;
+      if (myId && target_user_id === myId) {
         if (role) setMyRole(role);
         if (updatedPerms) setPermissions(updatedPerms);
 
         const noticeMsg = role === 'VIEWER'
           ? 'Your role has been changed to Viewer (Read-Only access).'
-          : `Your permissions have been updated by the project owner.`;
+          : 'Your permissions have been updated by the project owner.';
 
         setPermissionNotice(noticeMsg);
         setTimeout(() => setPermissionNotice(''), 6000);
       }
-    });
+    };
 
     // Participant Ejected / Removed
-    socket.on('participant_ejected', ({ removed_user_id }) => {
-      if (currentUser && removed_user_id === currentUser.id) {
+    const handleParticipantEjected = ({ removed_user_id }) => {
+      const myId = currentUserRef.current?.id;
+      if (myId && removed_user_id === myId) {
         alert('You have been removed from this collaboration room by the owner.');
         navigate('/dashboard');
       }
-    });
+    };
 
     // Real-Time Chat Message
-    socket.on('new_chat_message', (msg) => {
+    const handleNewChatMessage = (msg) => {
       setChatMessages((prev) => [...prev, msg]);
-    });
+    };
 
     // Real-Time File System Updates (created, renamed, deleted)
-    socket.on('file_system_updated', (data) => {
+    const handleFileSystemUpdated = (data) => {
       if (data.action === 'created') {
         setFiles((prev) => {
           if (prev.some((f) => f.file_path === data.file_path)) return prev;
@@ -213,26 +299,29 @@ export default function WorkspacePage() {
           return copy;
         });
       }
-    });
+    };
+
+    socket.on('presence_sync', handlePresenceSync);
+    socket.on('code_update', handleCodeUpdate);
+    socket.on('remote_cursor_update', handleRemoteCursor);
+    socket.on('user_left', handleUserLeft);
+    socket.on('permissions_updated', handlePermissionsUpdated);
+    socket.on('participant_ejected', handleParticipantEjected);
+    socket.on('new_chat_message', handleNewChatMessage);
+    socket.on('file_system_updated', handleFileSystemUpdated);
 
     return () => {
       socket.emit('leave_collaboration_room', { room_code: roomCode });
-      socket.off('presence_sync');
-      socket.off('code_update');
-      socket.off('remote_cursor_update');
-      socket.off('permissions_updated');
-      socket.off('participant_ejected');
-      socket.off('new_chat_message');
-      socket.off('file_system_updated');
+      socket.off('presence_sync', handlePresenceSync);
+      socket.off('code_update', handleCodeUpdate);
+      socket.off('remote_cursor_update', handleRemoteCursor);
+      socket.off('user_left', handleUserLeft);
+      socket.off('permissions_updated', handlePermissionsUpdated);
+      socket.off('participant_ejected', handleParticipantEjected);
+      socket.off('new_chat_message', handleNewChatMessage);
+      socket.off('file_system_updated', handleFileSystemUpdated);
     };
-  }, [roomCode, loading, currentUser]);
-
-  // Derived canWrite flag
-  const canWrite = myRole !== 'VIEWER' && (permissions.write_files ?? true);
-  const canRunCode = permissions.run_code ?? (myRole !== 'VIEWER');
-  const canUseAI = permissions.use_ai ?? true;
-  const canSendMessage = permissions.send_messages ?? true;
-  const canJoinCall = permissions.join_calls ?? true;
+  }, [roomCode, loading]);
 
   // Editor instance and active selection refs
   const editorInstanceRef = useRef(null);
@@ -320,23 +409,50 @@ export default function WorkspacePage() {
 
   // Handle local cursor movement in Monaco
   const handleCursorChange = useCallback(({ lineNumber, column, selection }) => {
-    if (socketRef.current) {
-      socketRef.current.emit('cursor_move', {
-        file_path: activeFile,
-        line: lineNumber,
-        col: column,
-        selection,
-        activity: canWrite ? 'Editing' : 'Viewing'
-      });
+    const now = Date.now();
+    const last = lastCursorEmitRef.current;
+    const isLineChange = last.line !== lineNumber;
+
+    // Send line change immediately; throttle sub-line column changes to 60ms
+    if (isLineChange || (now - last.time > 60)) {
+      lastCursorEmitRef.current = { line: lineNumber, col: column, time: now };
+
+      if (socketRef.current) {
+        socketRef.current.emit('cursor_move', {
+          file_path: activeFileRef.current,
+          line: lineNumber,
+          col: column,
+          selection,
+          activity: canWriteRef.current ? 'Editing' : 'Viewing'
+        });
+      }
+
+      // Keep local user's own line and activity in activeParticipants updated immediately
+      const myId = currentUserRef.current?.id;
+      if (myId) {
+        setActiveParticipants((prev) =>
+          prev.map((p) =>
+            p.user_id === myId
+              ? {
+                  ...p,
+                  file: activeFileRef.current,
+                  line: lineNumber,
+                  col: column,
+                  activity: canWriteRef.current ? 'Editing' : 'Viewing'
+                }
+              : p
+          )
+        );
+      }
     }
-  }, [activeFile, canWrite]);
+  }, []);
 
   // File selection
-  const handleSelectFile = (filePath) => {
+  const handleSelectFile = useCallback((filePath) => {
     setActiveFile(filePath);
-    if (!openTabs.includes(filePath)) {
-      setOpenTabs((prev) => [...prev, filePath]);
-    }
+    activeFileRef.current = filePath;
+    setOpenTabs((prev) => (prev.includes(filePath) ? prev : [...prev, filePath]));
+
     // Broadcast cursor to new file
     if (socketRef.current) {
       socketRef.current.emit('cursor_move', {
@@ -346,7 +462,24 @@ export default function WorkspacePage() {
         activity: 'Viewing'
       });
     }
-  };
+
+    const myId = currentUserRef.current?.id;
+    if (myId) {
+      setActiveParticipants((prev) =>
+        prev.map((p) =>
+          p.user_id === myId
+            ? {
+                ...p,
+                file: filePath,
+                line: 1,
+                col: 1,
+                activity: 'Viewing'
+              }
+            : p
+        )
+      );
+    }
+  }, []);
 
   const handleCloseTab = (tabToClose) => {
     const remaining = openTabs.filter((t) => t !== tabToClose);
@@ -564,7 +697,7 @@ export default function WorkspacePage() {
             openTabs={openTabs}
             activeFile={activeFile}
             fileContents={fileContents}
-            onSelectTab={setActiveFile}
+            onSelectTab={handleSelectFile}
             onCloseTab={handleCloseTab}
             onContentChange={handleContentChange}
             onCursorChange={handleCursorChange}

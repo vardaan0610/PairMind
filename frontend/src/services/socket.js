@@ -5,14 +5,25 @@ const SOCKET_URL = 'http://localhost:5000';
 let socket = null;
 
 export const initSocket = () => {
-  if (socket && socket.connected) {
-    return socket;
+  const token = getAuthToken();
+  const tokenHeader = token ? `Bearer ${token}` : '';
+
+  if (socket) {
+    // If the token changed (e.g. user logged out or switched account in this browser)
+    if (socket.auth?.token !== tokenHeader) {
+      socket.disconnect();
+      socket = null;
+    } else {
+      if (socket.disconnected) {
+        socket.connect();
+      }
+      return socket;
+    }
   }
 
-  const token = getAuthToken();
   socket = io(SOCKET_URL, {
     auth: {
-      token: token ? `Bearer ${token}` : ''
+      token: tokenHeader
     },
     transports: ['websocket', 'polling'],
     reconnection: true,
@@ -34,6 +45,14 @@ export const initSocket = () => {
 export const getSocket = () => {
   if (!socket) {
     return initSocket();
+  }
+  const token = getAuthToken();
+  const tokenHeader = token ? `Bearer ${token}` : '';
+  if (socket.auth?.token !== tokenHeader) {
+    return initSocket();
+  }
+  if (socket.disconnected) {
+    socket.connect();
   }
   return socket;
 };
