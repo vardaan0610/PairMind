@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api`;
 
 export const getAuthToken = () => localStorage.getItem('pairmind_token');
 export const setAuthToken = (token) => localStorage.setItem('pairmind_token', token);
