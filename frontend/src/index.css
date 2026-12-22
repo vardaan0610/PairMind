@@ -4,8 +4,30 @@
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 antialiased font-sans;
+    @apply bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 antialiased font-sans transition-colors duration-150;
   }
+}
+
+:root {
+  --editor-bg: #ffffff;
+  --editor-sidebar: #f8fafc;
+  --editor-active-tab: #ffffff;
+  --editor-inactive-tab: #f1f5f9;
+  --editor-border: #e2e8f0;
+  --editor-panel: #ffffff;
+  --editor-text: #0f172a;
+  --editor-muted: #64748b;
+}
+
+.dark {
+  --editor-bg: #1e1e1e;
+  --editor-sidebar: #252526;
+  --editor-active-tab: #1e1e1e;
+  --editor-inactive-tab: #2d2d2d;
+  --editor-border: #3c3c3c;
+  --editor-panel: #181818;
+  --editor-text: #f1f5f9;
+  --editor-muted: #94a3b8;
 }
 
 /* Custom Scrollbars */

@@ -201,11 +201,11 @@ export default function EditorArea({
               onClick={() => onSelectTab(tab)}
               className={`h-full px-3 flex items-center space-x-2 text-xs border-r border-editor-border cursor-pointer transition ${
                 isActive
-                  ? 'bg-editor-bg text-white font-medium border-t-2 border-t-indigo-500'
-                  : 'bg-editor-inactiveTab/70 text-gray-400 hover:bg-editor-inactiveTab hover:text-gray-200'
+                  ? 'bg-editor-bg text-gray-900 dark:text-white font-medium border-t-2 border-t-blue-600'
+                  : 'bg-editor-inactiveTab/70 text-gray-500 hover:bg-editor-inactiveTab hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200'
               }`}
             >
-              <FileCode className="w-3.5 h-3.5 text-indigo-400" />
+              <FileCode className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
               <span className="font-mono">{tab}</span>
               {openTabs.length > 1 && (
                 <button
@@ -213,7 +213,7 @@ export default function EditorArea({
                     e.stopPropagation();
                     onCloseTab(tab);
                   }}
-                  className="p-0.5 rounded-xs hover:bg-editor-border hover:text-white text-gray-400"
+                  className="p-0.5 rounded-xs hover:bg-editor-border hover:text-gray-900 dark:hover:text-white text-gray-400"
                 >
                   <X className="w-3 h-3" />
                 </button>

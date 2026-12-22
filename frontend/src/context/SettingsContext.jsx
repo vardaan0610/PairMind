@@ -278,12 +278,18 @@ export const SettingsProvider = ({ children }) => {
     return clean;
   };
 
+  const toggleTheme = useCallback(() => {
+    const nextTheme = effectiveTheme === 'dark' ? 'light' : 'dark';
+    updateSetting('appearance', 'theme', nextTheme);
+  }, [effectiveTheme, updateSetting]);
+
   return (
     <SettingsContext.Provider
       value={{
         settings,
         loading,
         effectiveTheme,
+        toggleTheme,
         updateSetting,
         updateCategory,
         resetSettings,

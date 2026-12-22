@@ -17,6 +17,7 @@ except ImportError:
 
 active_rooms = {}
 socket_to_user = {}
+active_calls = {}
 
 def register_socket_events(socketio):
     
@@ -51,7 +52,12 @@ def register_socket_events(socketio):
                 participants_list = list(active_rooms[room_code].values())
                 emit('presence_sync', {'participants': participants_list}, room=room_code)
                 emit('user_left', {'user_id': user_id, 'name': info.get('name')}, room=room_code)
-            emit('webrtc_user_left', {'user_id': user_id, 'socket_id': sid}, room=room_code)
+        
+        if room_code and room_code in active_calls:
+            if sid in active_calls[room_code]:
+                active_calls[room_code].pop(sid, None)
+                emit('webrtc_peer_left', {'user_id': user_id, 'socket_id': sid}, room=room_code)
+        emit('webrtc_user_left', {'user_id': user_id, 'socket_id': sid}, room=room_code)
 
     @socketio.on('join_collaboration_room')
     def handle_join_room(data):
@@ -355,6 +361,23 @@ def register_socket_events(socketio):
             })
             return
         
+        if room_code not in active_calls:
+            active_calls[room_code] = {}
+        
+        # Send list of existing active peers to this newly joined participant
+        existing_peers = [
+            {'socket_id': s, 'user_id': info['user_id'], 'name': info['name']}
+            for s, info in active_calls[room_code].items()
+            if s != sid
+        ]
+        emit('webrtc_existing_peers', {'peers': existing_peers})
+
+        # Register this user in active_calls
+        active_calls[room_code][sid] = {
+            'user_id': user_id,
+            'name': user_info['name']
+        }
+        
         emit('webrtc_peer_joined', {
             'user_id': user_id,
             'name': user_info['name'],
@@ -370,6 +393,8 @@ def register_socket_events(socketio):
         
         room_code = user_info.get('room_code')
         user_id = user_info.get('user_id')
+        if room_code and room_code in active_calls:
+            active_calls[room_code].pop(sid, None)
         if room_code:
             emit('webrtc_peer_left', {
                 'user_id': user_id,

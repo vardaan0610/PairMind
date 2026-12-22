@@ -85,12 +85,12 @@ export default function FileExplorer({
   };
 
   return (
-    <aside className="w-60 bg-editor-sidebar border-r border-editor-border flex flex-col h-full select-none text-gray-300">
+    <aside className="w-60 bg-editor-sidebar border-r border-editor-border flex flex-col h-full select-none text-gray-700 dark:text-gray-300">
       {/* Sidebar Header */}
-      <div className="h-10 px-3 flex items-center justify-between border-b border-editor-border text-xs font-semibold uppercase tracking-wider text-gray-400">
+      <div className="h-10 px-3 flex items-center justify-between border-b border-editor-border text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
         <span className="flex items-center space-x-1.5">
           <span>Files</span>
-          <span className="text-[10px] text-gray-500 font-mono">({files.length})</span>
+          <span className="text-[10px] text-gray-400 dark:text-gray-500 font-mono">({files.length})</span>
         </span>
 
         {/* Create File Button */}
@@ -99,14 +99,14 @@ export default function FileExplorer({
             <button
               onClick={handleStartCreate}
               title="Create new file"
-              className="p-1 rounded hover:bg-editor-inactiveTab hover:text-white transition"
+              className="p-1 rounded hover:bg-editor-inactiveTab text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition"
             >
               <FilePlus className="w-3.5 h-3.5" />
             </button>
           ) : (
             <span
               title="You do not have permission to create files"
-              className="p-1 text-gray-600 cursor-not-allowed"
+              className="p-1 text-gray-400 dark:text-gray-600 cursor-not-allowed"
             >
               <Lock className="w-3 h-3" />
             </span>
@@ -119,22 +119,22 @@ export default function FileExplorer({
         {/* New File Inline Form */}
         {isCreating && (
           <form onSubmit={handleConfirmCreate} className="px-3 py-1.5 flex items-center space-x-1">
-            <FileCode className="w-4 h-4 text-indigo-400 flex-shrink-0" />
+            <FileCode className="w-4 h-4 text-blue-500 flex-shrink-0" />
             <input
               type="text"
               autoFocus
               value={newFileName}
               onChange={(e) => setNewFileName(e.target.value)}
               placeholder="filename.ext"
-              className="w-full bg-editor-bg border border-indigo-500 rounded px-1.5 py-0.5 text-xs text-white focus:outline-none font-mono"
+              className="w-full bg-editor-bg border border-blue-500 rounded px-1.5 py-0.5 text-xs text-gray-900 dark:text-white focus:outline-none font-mono"
             />
-            <button type="submit" className="p-0.5 text-emerald-400 hover:text-emerald-300">
+            <button type="submit" className="p-0.5 text-emerald-500 hover:text-emerald-400">
               <Check className="w-3.5 h-3.5" />
             </button>
             <button
               type="button"
               onClick={() => setIsCreating(false)}
-              className="p-0.5 text-gray-400 hover:text-gray-300"
+              className="p-0.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -151,8 +151,8 @@ export default function FileExplorer({
               onClick={() => onSelectFile(file.file_path)}
               className={`group flex items-center justify-between px-3 py-1.5 cursor-pointer text-xs transition ${
                 isActive
-                  ? 'bg-editor-bg text-white font-medium border-l-2 border-indigo-500'
-                  : 'text-gray-300 hover:bg-editor-inactiveTab/50 hover:text-gray-100'
+                  ? 'bg-editor-bg text-gray-900 dark:text-white font-medium border-l-2 border-blue-600'
+                  : 'text-gray-700 hover:bg-editor-inactiveTab/50 hover:text-gray-900 dark:text-gray-300 dark:hover:text-gray-100'
               }`}
             >
               {isRenaming ? (
@@ -166,7 +166,7 @@ export default function FileExplorer({
                     autoFocus
                     value={renameInput}
                     onChange={(e) => setRenameInput(e.target.value)}
-                    className="w-full bg-editor-bg border border-indigo-500 rounded px-1 py-0.5 text-xs text-white font-mono focus:outline-none"
+                    className="w-full bg-editor-bg border border-blue-500 rounded px-1 py-0.5 text-xs text-gray-900 dark:text-white font-mono focus:outline-none"
                   />
                   <button type="submit" className="p-0.5 text-emerald-400">
                     <Check className="w-3 h-3" />
@@ -189,7 +189,7 @@ export default function FileExplorer({
                     <button
                       onClick={(e) => handleStartRename(e, file)}
                       title="Rename file"
-                      className="p-1 text-gray-400 hover:text-white rounded hover:bg-editor-border"
+                      className="p-1 text-gray-400 hover:text-gray-900 dark:hover:text-white rounded hover:bg-editor-border"
                     >
                       <Edit2 className="w-3 h-3" />
                     </button>

@@ -97,6 +97,10 @@ def set_member_role_and_defaults(member: RoomMember, role: str):
 
 def check_room_permission(user_id: int, room_id: int, permission_name: str) -> bool:
     """Verify if user has a specific permission in a collaboration room."""
+    room = db.session.get(CollaborationRoom, room_id)
+    if room and room.project and room.project.owner_id == user_id:
+        return True
+
     member = RoomMember.query.filter_by(room_id=room_id, user_id=user_id).first()
     if not member:
         return False

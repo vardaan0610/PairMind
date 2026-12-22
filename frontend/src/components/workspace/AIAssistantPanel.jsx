@@ -297,17 +297,17 @@ export default function AIAssistantPanel({
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-editor-panel text-gray-200 select-none overflow-hidden border-l border-editor-border font-sans">
+    <div className="flex-1 flex flex-col h-full bg-editor-panel text-editor-text select-none overflow-hidden border-l border-editor-border font-sans">
       {/* Header Bar */}
       <div className="p-2.5 border-b border-editor-border bg-editor-sidebar flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <Sparkles className="w-4 h-4 text-blue-400 flex-shrink-0" />
+          <Sparkles className="w-4 h-4 text-blue-500 dark:text-blue-400 flex-shrink-0" />
           <div className="flex flex-col">
             <div className="flex items-center space-x-2">
-              <span className="text-xs font-semibold text-gray-200 tracking-wide">
+              <span className="text-xs font-semibold text-gray-900 dark:text-gray-200 tracking-wide">
                 Gemini AI Assistant
               </span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-950 text-blue-300 font-mono border border-blue-800">
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 font-mono border border-blue-200 dark:border-blue-800">
                 {aiStatus?.model || 'gemini-3.8-flash'}
               </span>
             </div>
@@ -318,7 +318,7 @@ export default function AIAssistantPanel({
           {onToggleExpand && (
             <button
               onClick={onToggleExpand}
-              className="p-1 rounded text-gray-400 hover:text-white hover:bg-editor-border transition"
+              className="p-1 rounded text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white hover:bg-editor-border transition"
               title={isExpanded ? 'Collapse panel width' : 'Expand panel width'}
             >
               {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -328,22 +328,22 @@ export default function AIAssistantPanel({
       </div>
 
       {/* Target File & Selection Context Indicator */}
-      <div className="px-3 py-1.5 bg-editor-bg border-b border-editor-border flex items-center justify-between text-[11px] text-gray-400">
+      <div className="px-3 py-1.5 bg-editor-bg border-b border-editor-border flex items-center justify-between text-[11px] text-editor-muted">
         <div className="flex items-center space-x-1.5 truncate">
-          <FileCode className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" />
-          <span className="font-mono text-gray-300 truncate" title={activeFile}>
+          <FileCode className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400 flex-shrink-0" />
+          <span className="font-mono text-gray-800 dark:text-gray-300 truncate" title={activeFile}>
             {activeFile || 'No file selected'}
           </span>
-          <span className="text-gray-500">({currentLanguage})</span>
+          <span className="text-gray-400 dark:text-gray-500">({currentLanguage})</span>
         </div>
 
         <div>
           {hasActiveSelection ? (
-            <span className="px-1.5 py-0.5 rounded bg-blue-950/80 text-blue-300 text-[10px] font-mono border border-blue-800">
+            <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 text-[10px] font-mono border border-blue-200 dark:border-blue-800">
               Selection ({selectionInfo.lineCount || 1}L)
             </span>
           ) : (
-            <span className="text-[10px] text-gray-500 font-mono">
+            <span className="text-[10px] text-editor-muted font-mono">
               Full File
             </span>
           )}
@@ -352,28 +352,28 @@ export default function AIAssistantPanel({
 
       {/* Access Guard or Config Notice */}
       {!canUseAI ? (
-        <div className="flex-1 p-6 flex flex-col items-center justify-center text-center text-gray-400">
-          <Lock className="w-8 h-8 text-gray-500 mb-2" />
-          <h4 className="text-sm font-semibold text-gray-300">Access Restricted</h4>
+        <div className="flex-1 p-6 flex flex-col items-center justify-center text-center text-editor-muted">
+          <Lock className="w-8 h-8 text-gray-400 dark:text-gray-500 mb-2" />
+          <h4 className="text-sm font-semibold text-gray-800 dark:text-gray-300">Access Restricted</h4>
           <p className="text-xs text-gray-500 mt-1 max-w-xs">
             You do not have permission to use the AI Assistant in this room.
           </p>
         </div>
       ) : statusChecked && aiStatus && !aiStatus.configured ? (
-        <div className="p-3 m-3 rounded bg-gray-900 border border-gray-700 text-xs space-y-2">
-          <div className="flex items-center space-x-1.5 text-amber-400 font-semibold">
+        <div className="p-3 m-3 rounded bg-gray-100 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 text-xs space-y-2">
+          <div className="flex items-center space-x-1.5 text-amber-600 dark:text-amber-400 font-semibold">
             <AlertTriangle className="w-4 h-4 flex-shrink-0" />
             <span>Gemini API Key Required</span>
           </div>
-          <p className="text-gray-300 text-[11px] leading-relaxed">
-            To activate Gemini code intelligence, configure your API key in <code className="px-1 py-0.5 bg-black rounded font-mono text-gray-200">backend/.env</code>:
+          <p className="text-gray-700 dark:text-gray-300 text-[11px] leading-relaxed">
+            To activate Gemini code intelligence, configure your API key in <code className="px-1 py-0.5 bg-gray-200 dark:bg-black rounded font-mono text-gray-800 dark:text-gray-200">backend/.env</code>:
           </p>
-          <div className="bg-black/80 p-2 rounded font-mono text-[11px] text-emerald-400 border border-gray-800 select-all">
+          <div className="bg-gray-900 text-emerald-400 p-2 rounded font-mono text-[11px] border border-gray-800 select-all">
             GEMINI_API_KEY=your_key_here<br />
             GEMINI_MODEL=gemini-3.8-flash
           </div>
-          <p className="text-gray-400 text-[10px]">
-            Obtain a free developer key at <a href="https://aistudio.google.com/" target="_blank" rel="noreferrer" className="text-blue-400 hover:underline">Google AI Studio</a>.
+          <p className="text-gray-500 dark:text-gray-400 text-[10px]">
+            Obtain a free developer key at <a href="https://aistudio.google.com/" target="_blank" rel="noreferrer" className="text-blue-500 dark:text-blue-400 hover:underline">Google AI Studio</a>.
           </p>
         </div>
       ) : null}
@@ -384,8 +384,8 @@ export default function AIAssistantPanel({
           onClick={() => setActiveTab('debug')}
           className={`py-2 px-1 text-center transition flex items-center justify-center space-x-1 border-b-2 ${
             activeTab === 'debug'
-              ? 'border-blue-500 text-blue-400 bg-editor-bg font-bold'
-              : 'border-transparent text-gray-400 hover:text-gray-200 hover:bg-editor-inactiveTab/30'
+              ? 'border-blue-600 dark:border-blue-500 text-blue-600 dark:text-blue-400 bg-editor-bg font-bold'
+              : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-editor-inactiveTab/30'
           }`}
         >
           <Bug className="w-3.5 h-3.5" />
@@ -396,8 +396,8 @@ export default function AIAssistantPanel({
           onClick={() => setActiveTab('improve')}
           className={`py-2 px-1 text-center transition flex items-center justify-center space-x-1 border-b-2 ${
             activeTab === 'improve'
-              ? 'border-blue-500 text-blue-400 bg-editor-bg font-bold'
-              : 'border-transparent text-gray-400 hover:text-gray-200 hover:bg-editor-inactiveTab/30'
+              ? 'border-blue-600 dark:border-blue-500 text-blue-600 dark:text-blue-400 bg-editor-bg font-bold'
+              : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-editor-inactiveTab/30'
           }`}
         >
           <Zap className="w-3.5 h-3.5" />
@@ -408,8 +408,8 @@ export default function AIAssistantPanel({
           onClick={() => setActiveTab('explain')}
           className={`py-2 px-1 text-center transition flex items-center justify-center space-x-1 border-b-2 ${
             activeTab === 'explain'
-              ? 'border-blue-500 text-blue-400 bg-editor-bg font-bold'
-              : 'border-transparent text-gray-400 hover:text-gray-200 hover:bg-editor-inactiveTab/30'
+              ? 'border-blue-600 dark:border-blue-500 text-blue-600 dark:text-blue-400 bg-editor-bg font-bold'
+              : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-editor-inactiveTab/30'
           }`}
         >
           <HelpCircle className="w-3.5 h-3.5" />
