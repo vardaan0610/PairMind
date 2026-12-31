@@ -3,13 +3,6 @@ Live Demo-"https://pair-mind.vercel.app/:
 
 **A Real-Time Multi-User Collaborative Coding Environment with Role-Based Access Control, Live Presence Tracking, In-Browser Execution, and GitHub Integration**
 
-> **Final Year B.E. Computer Science & Engineering Capstone Project**  
-> Developed by a group of four students:  
-> - **Vardaan Arora** (Project Lead & Real-Time Synchronization)  
-> - **Soumya Sinha** (Frontend Architecture & Monaco Editor Integration)  
-> - **Shreya Kumari** (Backend Architecture, Database & Security/RBAC)  
-> - **Syed Saif** (WebRTC Media, Code Runner Engine & AI Integration)  
-
 ---
 
 ## 1. Project Overview
