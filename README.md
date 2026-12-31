@@ -511,20 +511,7 @@ PairMind is designed for an impressive, seamless live project demonstration:
 
 ---
 
-## 12. Suggested Team Roles & Responsibilities
-
-For an academic group of four students:
-
-| Team Member | Academic Role | Responsibilities |
-|---|---|---|
-| **Vardaan Arora** | Team Lead & Real-Time Sync | Socket.IO architecture, room management, live presence synchronization, debounce-saving algorithms, project presentation. |
-| **Soumya Sinha** | Frontend & Monaco Specialist | React SPA layout, Monaco Editor integration, remote cursor decorations (`deltaDecorations`), syntax highlighting, responsive CSS. |
-| **Shreya Kumari** | Backend & Security Engineer | Flask REST API routes, SQLite SQLAlchemy relational schema, JWT authentication, backend RBAC enforcement engine. |
-| **Syed Saif** | Media & Integrations Engineer | WebRTC peer-to-peer audio/video calling, subprocess multi-language code runner, AI service abstraction, GitHub REST API tree commits. |
-
----
-
-## 13. Known Limitations & Future Enhancements
+## 12. Known Limitations & Future Enhancements
 
 ### Known Limitations
 - **Subprocess Code Execution Sandbox**: The execution engine uses local subprocess execution with strict timeouts (7s). In a commercial enterprise environment, an isolated Docker container or gVisor sandbox should be utilized.
